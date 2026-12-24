@@ -1,0 +1,160 @@
+import { ALL, EARLY, type Question } from "../types";
+
+export const design: readonly Question[] = [
+  {
+    id: "design-process",
+    ask: "Walk me through how you design something, from the first idea to the finished screen.",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Understand the problem and the people", "understand | problem | user research | interview | who uses | goal | talk to"],
+      ["Try several directions quickly", "sketch | several | wireframe | ideas | directions | paper | quickly"],
+      ["Test early with real people", "test | prototype | users | show | feedback | five people"],
+      ["Improve and repeat", "improve | repeat | iterate | again | change | second round"],
+      ["Work with developers until it is live", "developer | hand over | handoff | build | live | launch | engineer | spec"],
+      ["Check whether it worked", "measure | after launch | worked | result | numbers | data"],
+    ],
+    model:
+      "I start with the problem: who has it, when, and what do they do today? I talk to a few of them and look at the data. Then I sketch several directions on paper, because the first idea is rarely the best. I turn the best one or two into a simple prototype and watch five people use it. They always stumble somewhere I did not expect. I change it and test again. While it is being built, I sit with the developers, because there are always states I forgot, like empty lists and errors. After the launch I check if the problem really got smaller.",
+    slip: "Reciting “empathise, define, ideate” like a poem. Use one real project and say what went wrong in it.",
+    next: "Which step do you skip when there is only one week?",
+  },
+  {
+    id: "ux-vs-ui",
+    ask: "What is the difference between UX and UI?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["UX: the whole experience of reaching a goal", "whole experience | goal | how it works | feel | journey | easy | problem"],
+      ["UI: what you see and touch on the screen", "see | screen | buttons | colour | layout | typography | touch | visual"],
+      ["An example that shows both", "for example | like a | app | ticket | food | form | bank | door | restaurant"],
+      ["One without the other fails", "without | both | beautiful but | ugly | together | not enough | looks good"],
+    ],
+    model:
+      "UX is the whole way to a goal: how many steps it takes, if I understand them, and how I feel at the end. UI is what I see and touch: buttons, colours, type and spacing. Take a food app. If the screen is beautiful, but I find out after ten steps that they do not deliver to my street, the UI is good and the UX is bad. If it asks for my street first, the experience is better before I draw a single button. Good products need both, and in many teams the same person does both.",
+    slip: "“UX is research and UI is colours.” It is not wrong, but it does not show that you have thought about it.",
+    next: "Name an app with a good UX and an ugly UI.",
+  },
+  {
+    id: "usability-test",
+    ask: "How do you run a usability test?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Know what you want to learn", "want to learn | question | goal | find out | before the test"],
+      ["Give a task, not instructions", "task | imagine you | without telling | not click here | scenario | goal"],
+      ["Be quiet and let them think aloud", "think aloud | quiet | silent | do not help | watch | listen | observe"],
+      ["Five people per round find most problems", "five | 5 | few people | small group | three to five | rounds"],
+      ["People who really could be users", "real users | target | not colleagues | right people | could be | recruit | not friends"],
+      ["Write down what they did, then fix the worst first", "note | what they did | pattern | fix | priority | most serious | record"],
+    ],
+    model:
+      "I decide first what I want to learn, for example whether people find out how to change a booking. Then I invite about five people who could be real users, not my colleagues, because they know too much. I give them a task: “Your train is cancelled. Take a later one.” I do not say which button to press. I ask them to say aloud what they think, and then I keep quiet, which is the hardest part. I write down where they stop and what they say. After five people I see the same problems again and again. I fix the worst ones and test again with new people.",
+    slip: "Asking “Do you like it?” People are polite. Watch what they do.",
+    next: "A user cannot finish the task and becomes nervous. What do you do?",
+  },
+  {
+    id: "design-for-everyone",
+    ask: "How do you make sure that a design works for people with a disability?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Contrast: 4.5 to 1 for normal text", "contrast | 4.5 | readable | light grey"],
+      ["Never use only colour to say something", "only colour | not only colour | colour blind | color blind | icon | text as well | colour alone"],
+      ["Large targets and text that can grow", "44 | 48 | touch target | large enough | text size | zoom | tap | 24"],
+      ["Order, focus and keyboard", "keyboard | focus | order | tab | screen reader | heading"],
+      ["Clear words", "clear words | simple language | plain | error message | label | understand | simple words | easy words | short words"],
+      ["Everyone profits from it", "everyone | sunlight | one hand | old | tired | broken arm | older | all people"],
+    ],
+    model:
+      "I plan it from the first sketch, because adding it later is expensive. Text has a contrast of at least 4.5 to 1. An error is never only red, it also has words and an icon. Things I tap are at least 44 pixels large. I note the order in which the keyboard moves through the page, and what the focus looks like. Text can grow to 200 percent without breaking the page. And I use simple words. It helps everyone: high contrast helps in the sun, and large buttons help on a full bus with one hand. Then I test with a screen reader and, whenever possible, with people who need one.",
+    slip: "Thinking only of blind people. There are also people with weak sight, shaking hands, or trouble reading.",
+    next: "Your brand colour is light yellow. How do you use it?",
+  },
+  {
+    id: "design-system",
+    ask: "What is a design system, and when does a team need one?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Shared parts and rules for the whole product", "components | shared | rules | buttons | reusable | parts | guidelines"],
+      ["Values with names: colour, spacing, type", "token | colours | spacing | typography | named | variables"],
+      ["The same parts in design and in code", "code | developers | figma | same in | storybook | both"],
+      ["Faster work and one look", "faster | consistent | same look | one look | save time | not again | look right | nobody draws | look the same"],
+      ["Someone has to look after it", "maintain | owner | update | look after | version | document | team for"],
+      ["Too early for a small product", "too early | small | start with | few screens | not needed | grow | later"],
+    ],
+    model:
+      "A design system is a set of shared parts and the rules for using them. It has named values for colour, space and type, components like buttons and forms, and guidance on when to use what. The important thing is that the parts exist in the design tool and in the code, with the same names. Then nobody draws the fifteenth version of a button, and new screens look right from the start. A team needs one when several people build several screens. For the first small product, a good page with ten parts is enough. It also needs an owner, or it is out of date in half a year.",
+    slip: "Calling a Figma file with colours a design system. Without code and rules it is a style sheet.",
+    next: "A team wants a button that is not in the system. What do you do?",
+  },
+  {
+    id: "make-the-logo-bigger",
+    ask: "Your client says: “Make the logo bigger and the page more exciting.” What do you answer?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Ask what is behind it", "ask | why | what do you mean | behind | what is missing | which problem"],
+      ["Go back to the goal and the users", "goal | users | customers | purpose | what should people | agreed"],
+      ["Show instead of arguing", "show | two versions | try | compare | example | mock-up | mockup | test"],
+      ["Explain your decision with a reason, not with taste", "reason | explain | because | not taste | research | data | the goal | agreed on"],
+      ["Know when to give in", "give in | accept | their decision | small thing | compromise | in the end | fine | client decides | they decide | matter of taste | does no harm"],
+    ],
+    model:
+      "I do not defend my work first. I ask: “What do you feel is missing?” Often a larger logo means “I am afraid that nobody remembers us”. That is a real problem, and there may be better ways, for example a stronger first sentence. Then I go back to the goal that we agreed on, and I show two versions side by side: one with the larger logo, one with my idea. Seeing it is faster than talking about it. If it is a matter of taste and does no harm, the client decides. If it hurts the users, I say so clearly and offer to test it.",
+    slip: "Laughing about clients. The feedback is clumsy, but the feeling behind it is usually right.",
+    next: "The client chooses the version that you think is wrong. What now?",
+  },
+  {
+    id: "wireframe-mockup-prototype",
+    ask: "What is the difference between a wireframe, a mockup and a prototype?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Wireframe: the order of things, without looks", "structure | layout | order | grey | without colour | boxes | simple | rough"],
+      ["Mockup: how it will look", "how it will look | look | colours | final look | visual | static | picture"],
+      ["Prototype: something to click through", "click | interactive | try | flow | feels | move between"],
+      ["Each one answers a different question", "question | decide | test | feedback | approve | purpose | when i want | answers"],
+      ["Rough is good at the start", "rough | early | paper | cheap | throw away | quick | faster to change"],
+    ],
+    model:
+      "A wireframe shows what is on the page and in which order, in grey boxes. It answers: do we have the right things in the right place? A mockup is a picture of the finished look with real colours and type. It answers: does it feel like us? A prototype can be clicked, and it answers: do people get through it? It can be made of paper. For example, five people and ten minutes are enough to see that nobody finds the search. I stay rough for as long as possible, because people criticise a sketch honestly. When something looks finished, they talk about colours only.",
+    slip: "Thinking that every project needs all three in this order.",
+    next: "When would you go straight to code?",
+  },
+  {
+    id: "did-the-design-work",
+    ask: "How do you find out whether your design works after the launch?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Agree on a goal and a number before", "before | goal | metric | agree | number | measure"],
+      ["How many people finish the task", "finish | complete | conversion | success rate | drop off | give up | funnel"],
+      ["Compare with before, or test two versions", "before and after | compare | a/b test | old version | baseline"],
+      ["Watch people and read what they write", "watch | support | tickets | recordings | interview | feedback | complaints | reviews"],
+      ["Numbers say what, people say why", "numbers & why | what & why | qualitative | quantitative | the reason"],
+    ],
+    model:
+      "Before the launch I agree with the team on one or two numbers, for example how many people who start the form also finish it. Then I compare the weeks before and after, or I run an A/B test if there is enough traffic. The numbers tell me what happens: forty percent stop at the address. They do not tell me why. So I read support messages and watch a few people, and I learn that they do not have a postal code. Then I change one thing and look again. A design that wins a prize but where people give up has failed.",
+    slip: "Measuring clicks. More clicks can also mean that people are lost.",
+    next: "The number goes up, but support gets more complaints. What do you do?",
+  },
+  {
+    id: "criticise-an-app",
+    ask: "Pick an app you use every day. What would you change, and why?",
+    kind: "talk",
+    levels: ALL,
+    points: [
+      ["Say what the app is for and what it does well", "app | i use | works well | good at | i like | well"],
+      ["One concrete problem, seen from the user", "problem | confus | difficult | hard to | when i want | every time | annoying | too many steps | have to scroll | only knows | cannot find | takes too long"],
+      ["A guess why it is like that", "maybe because | probably | reason | business | they want | perhaps | i guess | history | maybe | i understand"],
+      ["Your idea, and what it would cost", "i would | change | instead | move | but | cost | trade | remove"],
+      ["How you would check whether it is better", "test | measure | show | check | users | compare"],
+    ],
+    model:
+      "I use my bank's app every day. Paying a contact is excellent: two taps. But when I look for a payment from last month, I have to scroll through everything, and the search only knows names, not amounts. Maybe few people search, and the team worked on payments first, which I understand. I would let the search accept an amount and a month, for example “450 March”. It makes the search field a little harder to explain, so I would show two examples in it. To check, I would ask ten people to find an old payment and compare the time.",
+    slip: "Tearing an app apart without asking why it is like that. It shows little respect for the team.",
+    next: "How would you find out whether many people have this problem?",
+  },
+];

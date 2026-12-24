@@ -1,0 +1,99 @@
+/*
+ * Four colours: velvet #5e0b27, bulb #ffe2a8, paper #fbefe6 and night #2a0412. Everything else is a mix of them.
+ * They are registered as colours, so the browser can fade the whole room when the house lights go down.
+ */
+@property --wall { syntax: "<color>"; inherits: true; initial-value: #fbefe6; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #2a0412; }
+@property --strong { syntax: "<color>"; inherits: true; initial-value: #5e0b27; }
+@property --quiet { syntax: "<color>"; inherits: true; initial-value: #6f3a4a; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #d9b8b4; }
+@property --cloth { syntax: "<color>"; inherits: true; initial-value: #5e0b27; }
+@property --cloth-dark { syntax: "<color>"; inherits: true; initial-value: #45061b; }
+@property --cloth-deep { syntax: "<color>"; inherits: true; initial-value: #2e0411; }
+@property --fringe { syntax: "<color>"; inherits: true; initial-value: #ffe2a8; }
+@property --frame { syntax: "<color>"; inherits: true; initial-value: #2a0412; }
+@property --bulb { syntax: "<color>"; inherits: true; initial-value: #ffe2a8; }
+@property --bulb-off { syntax: "<color>"; inherits: true; initial-value: #5b3038; }
+@property --halo { syntax: "<color>"; inherits: true; initial-value: #2a0412; }
+@property --set { syntax: "<color>"; inherits: true; initial-value: #ffe2a8; }
+@property --set-ink { syntax: "<color>"; inherits: true; initial-value: #5e0b27; }
+@property --set-line { syntax: "<color>"; inherits: true; initial-value: #c08a72; }
+@property --beam { syntax: "<color>"; inherits: true; initial-value: #fff4dd; }
+@property --floor { syntax: "<color>"; inherits: true; initial-value: #f0c48f; }
+@property --sheet { syntax: "<color>"; inherits: true; initial-value: #fffaf6; }
+@property --sheet-ink { syntax: "<color>"; inherits: true; initial-value: #2a0412; }
+@property --sheet-strong { syntax: "<color>"; inherits: true; initial-value: #5e0b27; }
+@property --sheet-quiet { syntax: "<color>"; inherits: true; initial-value: #75404f; }
+@property --sheet-line { syntax: "<color>"; inherits: true; initial-value: #dcbfbb; }
+@property --act { syntax: "<color>"; inherits: true; initial-value: #5e0b27; }
+@property --act-ink { syntax: "<color>"; inherits: true; initial-value: #fbefe6; }
+
+:root {
+  --print: #ffe2a8;
+  /* Light, middle, dark, deep and fringe for the painter of the curtain. These change at once, and the painter fades by itself. */
+  --tones: #7c1b3c #5e0b27 #45061b #2e0411 #ffe2a8;
+
+  --band: 26px;
+  --rise: 58px;
+  --gutter: 8px;
+  --crown: 56px;
+  --lip: 16px;
+  --stage-h: max(560px, calc(100svh - var(--crown) - var(--band) - var(--lip)));
+
+  /* Things on ropes: they arrive a little too far and come back. */
+  --swing: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --land: cubic-bezier(0.16, 0.84, 0.3, 1);
+
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  transition-property: --wall, --ink, --strong, --quiet, --line, --cloth, --cloth-dark, --cloth-deep, --fringe, --frame, --bulb, --bulb-off, --halo, --set, --set-ink, --set-line, --beam, --floor, --sheet, --sheet-ink, --sheet-strong, --sheet-quiet, --sheet-line, --act, --act-ink;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --band: 44px;
+    --rise: 150px;
+    --gutter: 32px;
+    --crown: 40px;
+    --lip: 22px;
+    --stage-h: max(500px, calc(100svh - var(--crown) - var(--band) - var(--lip)));
+  }
+}
+
+/* A low window, as on many laptops, gets a flatter arch. */
+@media (min-width: 760px) and (max-height: 759px) {
+  :root {
+    --rise: 110px;
+  }
+}
+
+:root[data-theme="dark"] {
+  --wall: #2a0412;
+  --ink: #fbefe6;
+  --strong: #ffe2a8;
+  --quiet: #d6b0a6;
+  --line: #5f3038;
+  --tones: #6d1534 #520922 #3a0517 #21020d #e8c48e;
+  --cloth: #520922;
+  --cloth-dark: #3a0517;
+  --cloth-deep: #21020d;
+  --fringe: #e8c48e;
+  --frame: #5e0b27;
+  --bulb: #ffe2a8;
+  --bulb-off: #7d2d42;
+  --halo: #9b4a4c;
+  --set: #1c020b;
+  --set-ink: #ffe2a8;
+  --set-line: #6b3a3c;
+  --beam: #3b0719;
+  --floor: #360617;
+  --sheet: #fbefe6;
+  --act: #ffe2a8;
+  --act-ink: #2a0412;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}

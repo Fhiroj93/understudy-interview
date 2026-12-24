@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./tokens.css" layer(base);
+@import "./base.css" layer(base);
+@import "../components/site/site.css" layer(components);
+@import "../components/house/arch.css" layer(components);
+@import "../components/house/programme.css" layer(components);
+@import "../components/house/cast.css" layer(components);
+@import "../components/house/scene.css" layer(components);
+@import "../components/house/code.css" layer(components);
+@import "../components/review/review.css" layer(components);
+@import "../components/landing/listen.css" layer(components);
+
+/* The theme is a data attribute on <html>, set before the first paint. See src/lib/theme.ts */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

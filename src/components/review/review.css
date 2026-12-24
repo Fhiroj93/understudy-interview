@@ -1,0 +1,509 @@
+/* The review: a newspaper that lies on the lower part of the closed curtain. */
+.paper {
+  --act: #5e0b27;
+  --act-ink: #fbefe6;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: clamp(30px, 4.6vw, 60px);
+  width: min(1180px, calc(100% - var(--gutter) * 2));
+  margin: calc(-1 * clamp(130px, 23svh, 230px)) auto clamp(50px, 8vw, 110px);
+  padding: clamp(18px, 4vw, 56px);
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  animation: delivered 0.8s var(--land) backwards;
+}
+
+@keyframes delivered {
+  from {
+    transform: translateY(340px) rotate(2deg);
+  }
+}
+
+.paper :focus-visible {
+  outline-color: #5e0b27;
+}
+
+.paper header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 30px;
+  padding-bottom: 14px;
+  border-bottom: 5px double var(--sheet-strong);
+}
+
+.paper header p {
+  order: 2;
+}
+
+.paper h2 {
+  color: var(--sheet-strong);
+  font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+}
+
+.paper h3,
+.noted h3 {
+  color: var(--sheet-strong);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.aside {
+  color: var(--sheet-quiet);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.scores {
+  display: grid;
+  gap: 4px;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: 9.6em minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 20px;
+  min-height: 40px;
+}
+
+.score dt {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.score dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+}
+
+.score .why {
+  flex-basis: 100%;
+}
+
+.row {
+  display: inline-flex;
+  gap: clamp(4px, 0.7vw, 9px);
+}
+
+.row i {
+  position: relative;
+  width: clamp(16px, 2.2vw, 24px);
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.row i::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+}
+
+.row [data-on]::after {
+  transform: none;
+  animation: switch-on 0.4s calc(0.5s + var(--i) * 45ms) var(--swing) backwards;
+}
+
+@keyframes switch-on {
+  from {
+    transform: scale(0);
+  }
+}
+
+.scores-part {
+  display: grid;
+  gap: 18px 50px;
+}
+
+@media (min-width: 900px) {
+  .scores-part {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.moments {
+  display: grid;
+  gap: 30px clamp(26px, 5vw, 70px);
+}
+
+@media (min-width: 820px) {
+  .moments {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.moments blockquote {
+  margin-bottom: 12px;
+  color: var(--sheet-strong);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 2.9vw, 2.35rem);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+
+.moments figure + figure blockquote {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.24;
+}
+
+.weak {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-inline: calc(-1 * clamp(18px, 4vw, 56px));
+  padding: clamp(18px, 3.4vw, 44px) clamp(18px, 4vw, 56px);
+  background: #ffe2a8;
+  color: #2a0412;
+}
+
+.weak h3 {
+  color: #5e0b27;
+}
+
+.weak ul {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+}
+
+.answers > li {
+  border-top: 2px solid var(--sheet-line);
+}
+
+.answers > li:last-child {
+  border-bottom: 2px solid var(--sheet-line);
+}
+
+.answers > li > details > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 14px;
+  font-size: 1.15rem;
+}
+
+.answers summary strong {
+  flex: none;
+}
+
+.answers > li > details > summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Notes on one answer, on the stage and in the paper */
+.notes {
+  display: grid;
+  gap: 20px clamp(24px, 4cqw, 48px);
+  padding-block: 8px 26px;
+}
+
+.noted .notes {
+  max-height: none;
+  padding-bottom: 6px;
+}
+
+@media (min-width: 900px) {
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notes > .said,
+  .notes > details,
+  .notes > .second-opinion,
+  .notes > pre,
+  .notes > p {
+    grid-column: 1 / -1;
+  }
+}
+
+.notes section,
+.notes details {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.said > p:first-child {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+mark {
+  background: none;
+  color: inherit;
+}
+
+mark[data-kind="point"] {
+  background: #ffe2a8;
+  color: #2a0412;
+}
+
+mark[data-kind="number"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+mark[data-kind="filler"] {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+mark[data-kind="hedge"] {
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.points {
+  display: grid;
+}
+
+.points label,
+.points p,
+.tick {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.35;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: #5e0b27;
+}
+
+/* A lit bulb for a point that was heard, an empty ring for one that was not. */
+.points i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.points [data-heard] i {
+  border-width: 3px;
+  border-color: #5e0b27;
+  background: #ffe2a8;
+}
+
+.points li:not([data-heard]) {
+  font-weight: 700;
+}
+
+.advice {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  list-style: decimal;
+}
+
+.ai-scores {
+  display: grid;
+  gap: 8px 30px;
+}
+
+@media (min-width: 700px) {
+  .ai-scores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ai-scores dt {
+  font-weight: 700;
+}
+
+.quote q {
+  font-weight: 700;
+}
+
+.ai-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.keep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 28px;
+}
+
+/* The page with all earlier reviews */
+.page {
+  --act: var(--strong);
+  --act-ink: var(--wall);
+  width: min(1180px, 100%);
+  min-height: 70svh;
+  margin-inline: auto;
+  padding: clamp(18px, 7vw, 110px) max(14px, var(--gutter)) 90px;
+}
+
+.page h1 {
+  margin-bottom: 0.5em;
+  color: var(--strong);
+  font-size: clamp(3rem, 9vw, 7.4rem);
+}
+
+.page h2 {
+  color: var(--strong);
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+}
+
+.page .aside {
+  color: var(--quiet);
+}
+
+.page section {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: clamp(30px, 5vw, 70px);
+}
+
+.page section > * {
+  max-width: 100%;
+}
+
+.page section > ul,
+.page section > ol {
+  width: 100%;
+}
+
+.topics li {
+  display: grid;
+  align-items: center;
+  gap: 6px 26px;
+  padding-block: 14px;
+  border-top: 2px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .topics li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .topics .score {
+    grid-template-columns: 14em minmax(0, 1fr);
+  }
+}
+
+.shows {
+  --sheet-line: var(--line);
+  --sheet-strong: var(--strong);
+  --sheet-quiet: var(--quiet);
+}
+
+.shows > ol > li {
+  border-top: 2px solid var(--line);
+}
+
+.shows > ol > li > details > summary {
+  padding-block: 14px;
+}
+
+.shows summary span {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+}
+
+.shows summary small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.shows .answers summary span {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 26px;
+}
+
+@media (max-width: 640px) {
+  .score {
+    grid-template-columns: 1fr;
+    padding-block: 5px;
+  }
+
+  .answers > li > details > summary {
+    display: grid;
+    gap: 2px;
+  }
+
+  .keep .act {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .row [data-on]::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .house,
+  .keep,
+  .ai-ask,
+  .weak .act {
+    display: none !important;
+  }
+
+  html {
+    background: none;
+  }
+
+  .paper {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    animation: none;
+  }
+
+  .answers details::details-content {
+    content-visibility: visible;
+    height: auto;
+  }
+}

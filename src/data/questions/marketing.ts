@@ -1,0 +1,162 @@
+import { ALL, EARLY, type Question } from "../types";
+
+export const marketing: readonly Question[] = [
+  {
+    id: "how-seo-works",
+    ask: "How do you get a page to appear higher in Google?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Know what people search for and what they want", "keyword | search for | search intent | what people | question | looking for"],
+      ["Content that answers it better than others", "content | answer | useful | quality | better than | helpful | original"],
+      ["A page that machines can read: title, headings, links", "title | heading | meta | internal link | structure | url | crawl | index | sitemap"],
+      ["Speed and phones", "fast | speed | mobile | phone | core web vitals | loading"],
+      ["Links and mentions from good sites", "backlink | links from | other sites | authority | mention | off-page"],
+      ["It takes months, so measure", "months | time | search console | measure | patience | weeks | track"],
+    ],
+    model:
+      "First I find out what people really type and what they want when they type it. Someone who searches “best phone under 15000” wants a comparison, not a shop page. Then I write the page that answers this best, with own photos, prices and an honest opinion. The title and the headings use the words people use. The page must load quickly on a phone, and other pages of the site should link to it. Links from good sites help, and you get them with something worth linking to. I check Search Console, and I tell the client honestly that it takes months.",
+    slip: "Promising the first place, or talking about repeating the keyword. That stopped working long ago.",
+    next: "People now read an AI answer above the results. How does that change your work?",
+  },
+  {
+    id: "marketing-funnel",
+    ask: "Explain a marketing funnel with an example.",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["People hear about you first", "awareness | hear about | see | first contact | know | top of the funnel"],
+      ["Then they get interested and compare", "interest | compare | consideration | think about | read | reviews | middle | open the page | look at the page | answer questions"],
+      ["Then they buy or sign up", "buy | purchase | sign up | conversion | decide | order | customer"],
+      ["Some come back and tell others", "come back | loyal | repeat | recommend | retention | tell others | again | bring a friend | bring friends | bring others"],
+      ["Find the step where most people leave", "leave | lose | drop | where | most people | leak | percent | #"],
+    ],
+    model:
+      "A funnel shows how many people are left after each step. Take a yoga studio. Ten thousand people see a video, 500 open the page, 60 book a free class, 20 buy a pass, and 8 of them bring a friend. Each step needs something else: the video must catch attention, the page must answer questions like price and place, and the free class must feel good. I look for the step where we lose more than we should. If many people open the page and nobody books, more advertising only brings more people who leave.",
+    slip: "Drawing the triangle and stopping there. Put numbers on the steps.",
+    next: "Which step would you fix first in this example?",
+  },
+  {
+    id: "campaign-numbers",
+    ask: "Which numbers do you watch in an online campaign, and what do they mean?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Click rate: how many who see it click", "ctr | click rate | click-through | click through"],
+      ["Cost per click", "cpc | cost per click"],
+      ["Conversion: how many do what you want", "conversion | convert | buy after | sign up"],
+      ["Cost for one customer or order", "cpa | cac | cost per acquisition | cost per customer | cost per order | cost per lead | customer costs | costs me | each customer"],
+      ["What comes back for each rupee", "roas | roi | return | comes back | revenue | profit | margin"],
+      ["The last ones matter more than the first", "likes | impressions | vanity | more important | money | not only clicks | matters most"],
+    ],
+    model:
+      "I read them from the end. The most important one is what a customer costs me, and whether that is less than what they bring in. If a customer costs 400 rupees and brings 250 in profit, the campaign loses money, even with a wonderful click rate. The other numbers tell me where to look. The click rate says if the advert fits the people. The cost per click says how hard others compete. The conversion rate says if the page keeps the promise of the advert. Likes are nice, but they pay no salaries.",
+    slip: "Explaining every abbreviation without saying which one decides.",
+    next: "Your return on ad spend is 3. Is that good?",
+  },
+  {
+    id: "small-budget",
+    ask: "A new café has 20,000 rupees for marketing. What do you do with it?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Ask who should come and why", "who | target | students | office | customers | why should | first i ask | neighbourhood"],
+      ["Use what is free first", "google maps | google business | free | profile | photos | reviews | instagram | whatsapp"],
+      ["Something local", "local | flyer | nearby | college | partner | neighbour | street | office nearby | event"],
+      ["A small test before spending the rest", "test | small | try | first week | # | split | compare | not all at once"],
+      ["Bring guests back", "come back | loyalty | stamp | card | regular | second visit | repeat"],
+      ["Count what works", "measure | code | ask how | count | track | how they found"],
+    ],
+    model:
+      "First I ask who should come. Say there is a college at 300 metres. The free things come first: a Google Business profile with good photos, opening hours and the first twenty reviews, because people search “café near me”. Then I would spend about 5,000 on an opening week for students, with a code for each class, so that I can count them. Another 5,000 go into a small local campaign for people within two kilometres. I keep half of the money until I know what works. And I give everyone a card with a free fifth coffee, because a guest who comes back costs nothing.",
+    slip: "Spending everything on influencers or a TV idea. Show that you can count.",
+    next: "After two weeks many people come, but only once. What do you change?",
+  },
+  {
+    id: "target-group",
+    ask: "How do you find out who your customers are and what they care about?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Talk to real customers", "talk | interview | ask | call | customers | conversation"],
+      ["Use the data you already have", "data | analytics | orders | crm | sales | who buys | insights"],
+      ["Read reviews and forums, also of competitors", "reviews | forum | reddit | competitor | comments | social media"],
+      ["Describe the situation, not only age and city", "situation | problem | need | not only age | moment | reason | goal | fear"],
+      ["Use their own words in your text", "own words | their words | language | same words | how they say | exact words | the words they"],
+      ["Check and update it", "test | check | update | change | assumption | wrong"],
+    ],
+    model:
+      "I talk to about ten customers and ask when they first looked for something like this, and what nearly stopped them. Then I look at the data: who buys twice, who sends things back. I read reviews of our product and of others, and I collect the exact words, because people search with their own words and not with ours. The result is not “women, 25 to 35, Mumbai”. It is a situation: “She has a wedding in ten days, does not know her size, and is afraid of a late delivery.” Now I know what the advert must say. And it stays an assumption until a test shows that it is true.",
+    slip: "Inventing a persona with a name, a dog and a favourite coffee in a meeting room.",
+    next: "The data and the interviews say different things. Whom do you believe?",
+  },
+  {
+    id: "clicks-but-no-sales",
+    ask: "Your advert gets many clicks, but nobody buys. What do you check?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Does the page keep the promise of the advert", "promise | same | match | landing page | message | expect | different"],
+      ["Are they the right people", "right people | target | audience | wrong | keyword | who clicks | by accident"],
+      ["Is the way to buy broken or long", "checkout | broken | steps | form | payment | phone | slow | loading | error"],
+      ["Price, delivery, trust", "price | delivery | trust | reviews | shipping | return | hidden cost"],
+      ["Is it counted correctly", "tracking | counted | pixel | measure | data | analytics"],
+      ["Change one thing and compare", "one thing | test | compare | a/b | at a time | version"],
+    ],
+    model:
+      "First I buy something myself, on a cheap phone. Often I find the reason in five minutes: the page is slow, or the delivery costs appear only at the end. Then I check if the page says the same as the advert. If the advert promises 40 percent off and the page shows full prices, people leave. Next, who clicks? Maybe the advert runs for the word “free”. I also check that sales are counted at all. If I know where people leave, I change one thing, test it, and do not spend more on the advert until the page works.",
+    slip: "Asking for more budget, or changing the picture of the advert again. The advert does its job, the page does not.",
+    next: "How long do you wait before you stop an advert?",
+  },
+  {
+    id: "organic-vs-paid",
+    ask: "What is the difference between organic and paid marketing, and when do you use each?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Organic: you earn attention over time", "earn | content | time | seo | posts | without paying | build | slow"],
+      ["Paid: you buy attention at once", "buy | ads | advert | pay | immediately | at once | quick | budget"],
+      ["Paid stops when the money stops", "stops | when the money | budget ends | no longer | turn off"],
+      ["Organic lasts and costs work", "lasts | long term | years | work | trust | keeps bringing"],
+      ["They help each other", "both | together | combine | first test | learn | support | mix"],
+    ],
+    model:
+      "Organic means that people find you without an advert: through search, posts, a newsletter or friends. It takes months and a lot of work, but a good article can bring visitors for years. Paid means that I buy attention, and I can start this afternoon. It stops on the day the money stops. I use paid for a launch, for a season, or to test quickly which message works. What works, I turn into organic content. For a new business I would do a little of both, because someone has to come tomorrow, and someone should still come next year.",
+    slip: "Calling organic marketing “free”. Someone's time pays for it.",
+    next: "A client wants to stop all adverts because SEO works well. What do you say?",
+  },
+  {
+    id: "write-an-email",
+    ask: "How do you write a marketing email that people open and read?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Only to people who agreed", "agreed | permission | consent | opt in | subscribed | signed up | spam | agree | want to hear | unsubscribe"],
+      ["A subject line that is short and true", "subject | short | true | honest | curious | clickbait"],
+      ["One message and one clear button", "one message | one button | one goal | call to action | single | one thing"],
+      ["The right people, not everybody", "segment | right people | not everyone | who bought | interest | personal | relevant"],
+      ["Easy to leave", "unsubscribe | easy to leave | leave the list | stop"],
+      ["Test and measure more than opens", "test | click | open rate | measure | a/b | orders | not only opens"],
+    ],
+    model:
+      "I write to one person, not to a list. First: did they agree to get this, and does it fit them? Someone who bought running shoes last week does not need an advert for running shoes. The subject says what is inside, in about six words, and it is true. The email has one idea and one button, and the most important sentence comes first, because many people read only that. The link to unsubscribe is easy to find. Then I test two subject lines on a small group. I look at clicks and orders, because opens are not reliable, since some mail apps load every email by themselves.",
+    slip: "“Dear valued customer” and five offers in one email.",
+    next: "Your open rate falls month after month. What do you do?",
+  },
+  {
+    id: "campaign-that-failed",
+    ask: "Tell me about a post, campaign or idea of yours that did not work.",
+    kind: "story",
+    levels: ALL,
+    points: [
+      ["What you wanted to reach", "wanted | goal | reach | target | expected | aim"],
+      ["What you did, and what happened", "posted | made | ran | launched | only | nobody | # | result"],
+      ["Why you think it failed", "because | reason | wrong | did not | too | looking back | realised"],
+      ["What you did differently the next time", "next time | then | changed | now i | since then | learned | instead | second"],
+    ],
+    model:
+      "For our college workshop I made a beautiful poster and posted it on Instagram. My goal was fifty people, and seven came. Looking back, the poster said what the workshop was called, but not what people would be able to do afterwards. And I posted it once, in the exam week. For the next one I asked three students what they wanted to learn, wrote “Build your first website in two hours” and sent it to six class groups with a sign-up link. We had 63 people. Since then I write the sentence first and the design second.",
+    slip: "Blaming the algorithm. Name the thing that you decided.",
+    next: "How did you know that the sentence was the reason and not the date?",
+  },
+];

@@ -1,0 +1,172 @@
+/* The stage: a flat round arch with bulbs, a set behind it and a curtain in front of the set. */
+.house {
+  position: relative;
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 760px) {
+  .house {
+    padding-top: var(--crown);
+  }
+}
+
+.arch {
+  position: relative;
+  max-width: 1840px;
+  margin-inline: auto;
+  padding: var(--band) var(--band) 0;
+  border-radius: 50% 50% 0 0 / var(--rise) var(--rise) 0 0;
+  background: var(--frame);
+}
+
+.bulbs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bulbs g {
+  color: var(--bulb-off);
+  transition: color 0.5s;
+}
+
+.bulbs g[data-lit] {
+  color: var(--bulb);
+}
+
+.bulbs .halo {
+  fill: var(--halo);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.bulbs [data-lit] .halo {
+  opacity: 1;
+}
+
+.bulbs .glass {
+  fill: currentColor;
+}
+
+/* When the page opens, the bulbs come on one after another. */
+.bulbs[data-warming] g[data-lit] {
+  animation: warm 0.5s calc(var(--i) * 26ms) both;
+}
+
+@keyframes warm {
+  from {
+    color: var(--bulb-off);
+  }
+  45% {
+    color: color-mix(in srgb, var(--bulb) 60%, var(--bulb-off));
+  }
+}
+
+.bulbs g[data-last] {
+  animation: falter 1.1s steps(1) infinite;
+}
+
+@keyframes falter {
+  0%,
+  100% {
+    color: var(--bulb);
+  }
+  38% {
+    color: var(--bulb-off);
+  }
+  52% {
+    color: var(--bulb);
+  }
+  60% {
+    color: var(--bulb-off);
+  }
+  72% {
+    color: var(--bulb);
+  }
+}
+
+.opening {
+  position: relative;
+  display: grid;
+  min-height: var(--stage-h);
+  overflow: clip;
+  container-type: inline-size;
+  border-radius: 50% 50% 0 0 / calc(var(--rise) - var(--band)) calc(var(--rise) - var(--band)) 0 0;
+  background: var(--set);
+  color: var(--set-ink);
+  box-shadow: 0 0 0 3px var(--fringe);
+}
+
+/* The set and the words in front of the curtain share one place, and the taller one decides how high the stage is. */
+.opening > .scene,
+.opening > .front {
+  grid-area: 1 / 1;
+}
+
+/* Paper, light and boards. Everything on the stage stands in front of these. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  background: var(--beam);
+  clip-path: polygon(calc(var(--from, 50%) - 4%) 0, calc(var(--from, 50%) + 4%) 0, calc(var(--to, 50%) + 34%) 100%, calc(var(--to, 50%) - 34%) 100%);
+  transition: clip-path 0.9s var(--land);
+}
+
+.boards {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(13%, 96px);
+  background: var(--floor);
+}
+
+.curtain {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Before the page has started, and in browsers without a canvas, the curtain is plain cloth. */
+.plain-cloth {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 26px;
+  background: var(--cloth);
+  border-bottom: 8px solid var(--fringe);
+}
+
+.lip {
+  position: relative;
+  z-index: 1;
+  max-width: 1880px;
+  height: var(--lip);
+  margin-inline: auto;
+  background: var(--fringe);
+}
+
+@media (min-width: 760px) {
+  .lip {
+    margin-inline: calc(var(--gutter) * -1);
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulbs g,
+  .bulbs .halo,
+  .beam {
+    transition: none;
+    animation: none !important;
+  }
+}

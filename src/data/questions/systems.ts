@@ -1,0 +1,175 @@
+import { ALL, EARLY, type Question } from "../types";
+
+export const systems: readonly Question[] = [
+  {
+    id: "process-vs-thread",
+    ask: "What is the difference between a process and a thread?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["A process is a running program with its own memory", "own memory | running program | separate memory | isolated | address space"],
+      ["Threads live inside a process and share its memory", "share memory | shared memory | share the memory | same memory | inside a process | shares"],
+      ["Threads are lighter to start and to switch", "lighter | lightweight | faster to create | cheaper | context switch | less overhead"],
+      ["Sharing brings races, so you need locks", "race | lock | mutex | synchronise | synchronize | deadlock | conflict"],
+      ["A crash stays inside a process", "crash | whole process | one tab | others keep | affects all"],
+    ],
+    model:
+      "A process is a running program with its own memory. A thread is one line of work inside a process, and all threads of a process share its memory. Threads are cheaper to start and can exchange data directly, but two threads can change the same value at the same time, so I need locks. Processes are safer. A browser runs its sites in separate processes, so if one page crashes, the others stay alive.",
+    slip: "Saying that threads are always faster. For heavy calculations in standard Python, for example, threads take turns, and processes help more.",
+    next: "Would you use threads or processes to download 100 files, and why?",
+  },
+  {
+    id: "deadlock",
+    ask: "What is a deadlock, and how do you prevent one?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Two or more wait for each other forever", "wait for each other | waiting for each other | forever | each other | circular"],
+      ["A picture or example with two locks", "lock a | two locks | for example | account | fork | one holds | resource | bridge | road"],
+      ["The four conditions", "mutual exclusion | hold and wait | no preemption | circular wait | four conditions"],
+      ["Always take locks in the same order", "same order | lock order | fixed order | ordering"],
+      ["Timeouts, or holding fewer locks", "timeout | time out | try lock | release | shorter | fewer locks | detect"],
+    ],
+    model:
+      "A deadlock is when two parties wait for each other and nobody can go on. Thread one holds lock A and wants B. Thread two holds B and wants A. It needs four things at the same time: a resource only one can use, someone who holds one and waits for another, no way to take it away, and a circle of waiting. If I break one of them, it cannot happen. The simplest way is that everyone takes the locks in the same order. I also use timeouts and hold locks as briefly as possible. Databases notice a deadlock and cancel one of the two.",
+    slip: "Naming the four conditions without saying which one you break in practice.",
+    next: "How would you notice a deadlock in a running system?",
+  },
+  {
+    id: "type-a-url",
+    ask: "What happens when you type an address into the browser and press Enter?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["DNS turns the name into an IP address", "dns | ip address | name into"],
+      ["A connection is opened, and TLS secures it", "tcp | connection | handshake | tls | ssl | https | certificate | quic"],
+      ["The browser sends an HTTP request", "http request | get request | request | headers"],
+      ["The server answers, often with data from a database or a cache", "server | response | database | cache | status code | cdn | load balancer"],
+      ["The browser builds the page from HTML, CSS and JavaScript", "render | html | dom | css | javascript | paint | builds the page"],
+    ],
+    model:
+      "The browser first needs an address it can call, so it asks DNS for the IP address of the name, if it is not in a cache already. Then it opens a connection to that server, and TLS checks the certificate and encrypts everything. The browser sends an HTTP request like GET /. A server, often behind a load balancer, builds the answer, maybe with data from a database, and sends back HTML with a status code. The browser reads the HTML, loads the CSS, scripts and images it finds, and paints the page.",
+    slip: "Staying in one part for five minutes. Give the whole journey first, then offer to go deeper where they like.",
+    next: "Which of these steps would you check first if the page is slow?",
+  },
+  {
+    id: "tcp-vs-udp",
+    ask: "What is the difference between TCP and UDP? Give a use for each.",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["TCP makes a connection first", "connection | handshake | three way | sets up"],
+      ["TCP delivers everything, in order", "reliable | in order | guarantee | resend | retransmit | acknowledg | nothing is lost"],
+      ["UDP just sends, so it is quick but can lose packets", "no guarantee | lose | lost | without connection | connectionless | faster | less overhead | just sends"],
+      ["Uses for TCP", "web page | email | file | http | download | banking"],
+      ["Uses for UDP", "video call | game | gaming | streaming | dns | voice | live"],
+    ],
+    model:
+      "TCP sets up a connection, numbers the data and sends a piece again if it gets lost. So everything arrives, in the right order. I need that for web pages, email and files. UDP just sends the packets and does not check if they arrive. It has less overhead and no waiting, but some packets can get lost. That is better for a video call or a game, because a picture that arrives one second late is useless anyway. DNS uses UDP for its short questions. HTTP/3 builds its own reliability on top of UDP.",
+    slip: "“UDP is faster, so it is better.” Say what you give up for it.",
+    next: "Why does a video call not simply use TCP?",
+  },
+  {
+    id: "virtual-memory",
+    ask: "What is virtual memory, and why do operating systems use it?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Every program sees its own range of addresses", "own address | address space | each program | each process | thinks it has"],
+      ["Addresses are mapped to real memory in pages", "page | mapped | map | page table | frames | translate | physical memory"],
+      ["Programs cannot touch each other's memory", "protect | isolate | isolation | cannot access | security | other program | cannot read | cannot touch | damage each other | each others memory"],
+      ["Pages that are not used can move to the disk", "disk | swap | page fault | paged out | more than the ram | larger than"],
+      ["Too much swapping makes everything slow", "thrashing | slow | disk is slower"],
+    ],
+    model:
+      "Virtual memory gives every program its own range of addresses, as if it had the computer for itself. The system maps these addresses to real memory in small pieces called pages. That brings two things. Programs cannot read or damage each other's memory. And together they can use more memory than there is, because pages that nobody needs right now move to the disk. If a program touches such a page, there is a page fault and the system loads it back. If that happens all the time, the computer gets very slow. That is called thrashing.",
+    slip: "Saying that virtual memory is the same as swap space. The separate addresses are the main idea.",
+    next: "What does a memory leak look like from outside?",
+  },
+  {
+    id: "https",
+    ask: "How does HTTPS protect you, and what does it not protect you from?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Nobody on the way can read the data", "encrypt | cannot read | nobody can read | eavesdrop | private"],
+      ["Nobody on the way can change it unnoticed", "integrity | change | tamper | modify | unnoticed"],
+      ["A certificate shows that you talk to the right server", "certificate | authority | identity | right server | proves | signed"],
+      ["A key exchange first, then fast symmetric encryption", "public key | private key | key exchange | symmetric | session key | handshake | shared key"],
+      ["It does not make a dishonest site honest", "phishing | fake site | does not mean | not safe | malicious | trust | bug in | server itself"],
+    ],
+    model:
+      "HTTPS is HTTP inside an encrypted connection called TLS. It does three things. Nobody in between, like the owner of a café Wi-Fi, can read the data. Nobody can change it without being noticed. And the certificate shows that this server really belongs to the name in the address bar. At the start both sides agree on a shared key with the help of public key cryptography. After that they use symmetric encryption, because it is much faster. But HTTPS does not tell me that the site is honest. A phishing page can have a valid certificate too.",
+    slip: "Saying that the lock symbol means that a website can be trusted.",
+    next: "Who decides that a certificate is valid?",
+  },
+  {
+    id: "dns",
+    ask: "What is DNS, and what happens when it answers?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["It finds the IP address for a name", "ip address | name to | phone book | contacts | translate | finds the address"],
+      ["The question goes from the resolver to the root, the ending and the domain's own server", "root | top level | tld | authoritative | resolver | name server"],
+      ["Answers are kept for a while", "cache | ttl | time to live | stored | remember"],
+      ["There are different kinds of records", "a record | cname | mx | aaaa | txt | record"],
+      ["So a change can take time to be seen", "takes time | propagat | old address | hours | wait | delay | take a while | takes a while | until everyone | old answer | ttl"],
+    ],
+    model:
+      "DNS is the contact list of the internet. I type a name, and it finds the IP address. My computer asks a resolver, usually at my provider. If the resolver does not know, it asks a root server, then the server for .com, and then the server of the domain itself. The answer is kept in a cache for a time called TTL. That is why a change of server can take a while until everyone sees it. An A record holds an IP address, a CNAME points to another name, and MX says where email goes.",
+    slip: "Leaving out the cache. It explains most DNS problems in real life.",
+    next: "You moved your site to a new server and some people still see the old one. What do you tell them?",
+  },
+  {
+    id: "stack-vs-heap",
+    ask: "What is the difference between stack memory and heap memory?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["The stack holds function calls and their local variables", "function call | local variable | stack frame | call"],
+      ["It cleans itself up when the function returns", "returns | automatically | cleaned | removed | popped | when the function ends"],
+      ["The heap holds data that must live longer or can grow", "longer | objects | dynamic | grow | new | malloc | shared | size is not known"],
+      ["Someone must free the heap: you, or a garbage collector", "garbage collector | garbage collection | free | leak | manually"],
+      ["How each one fails", "stack overflow | out of memory | too deep | leak | overflows the stack | overflow & stack | fills the heap | endless recursion"],
+    ],
+    model:
+      "The stack holds the function calls that are running, with their local variables. When a function returns, its part disappears by itself, so the stack is very fast, but it is small. The heap is the large area for data that must live longer than one call or whose size I do not know in advance, like objects and lists. In C I free it myself. In Java, Python and JavaScript a garbage collector does. Endless recursion overflows the stack. Keeping references that I no longer need fills the heap.",
+    slip: "Confusing it with the data structures called stack and heap. The heap in memory is not a heap tree.",
+    next: "How can a program with a garbage collector still leak memory?",
+  },
+  {
+    id: "race-condition",
+    ask: "What is a race condition? Give an example and a way to fix it.",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["The result depends on who comes first", "depends on | timing | order | who is first | at the same time | same time"],
+      ["An example with read, change and write", "read | both read | counter | bank | balance | booking | adds one | overwrites"],
+      ["A lock around the critical part", "lock | mutex | semaphore | synchronized | critical section | one at a time"],
+      ["Or an operation that cannot be interrupted", "atomic | transaction | single statement | compare and swap"],
+      ["Or no shared data at all", "do not share | immutable | queue | message | own copy | avoid shared | one owner"],
+      ["It is hard to find, because it happens rarely", "rare | sometimes | hard to reproduce | hard to find | not always | once in | happen once | may happen | not every time | only under load"],
+    ],
+    model:
+      "A race condition means that the result depends on timing. Two threads want to add one to a counter that shows 5. Both read 5, both write 6, and one count is lost. It is nasty, because it may happen once in ten thousand runs. I can put a lock around reading and writing, so only one thread does it at a time. Better is an atomic operation, like an atomic counter, or one UPDATE statement in a database. Best is to have no shared data: one worker owns the counter, and the others send it messages.",
+    slip: "Fixing it with a short sleep. The race is still there, it just became rarer.",
+    next: "How can a lock create a new problem?",
+  },
+  {
+    id: "osi-layers",
+    ask: "Name the layers of the OSI model, and say what two of them do.",
+    kind: "explain",
+    levels: ["fresher"],
+    points: [
+      ["The seven names", "physical & data link & network & transport | seven layers | session & presentation"],
+      ["Transport: TCP and UDP, from program to program", "transport & tcp | transport & udp | transport & port | transport & reliable"],
+      ["Network: IP addresses and routes", "network & ip | network & router | network & route | network & address"],
+      ["Application: HTTP, DNS, email", "application & http | application & dns | application & email | application & browser"],
+      ["In practice people use the shorter TCP/IP model", "tcp/ip model | tcp ip | four layers | 4 layers | in practice | theory"],
+    ],
+    model:
+      "From the bottom: physical, data link, network, transport, session, presentation and application. The network layer brings packets from one computer to another across many networks. That is where IP addresses and routers belong. The transport layer brings data to the right program, using ports, and TCP makes sure that nothing is missing. The application layer is what programs speak with each other: HTTP, DNS, email. In practice the TCP/IP model with four layers is closer to how the internet is built. I use the layers to search for errors: first the cable or Wi-Fi, then the address, then the port, then the application.",
+    slip: "Learning only a sentence for the first letters. They will ask what a layer does.",
+    next: "On which layer does a switch work, and on which a router?",
+  },
+];

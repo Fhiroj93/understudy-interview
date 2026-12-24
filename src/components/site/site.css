@@ -1,0 +1,354 @@
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: 14px;
+  color: var(--strong);
+}
+
+.wordmark {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 26px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-nav > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.site-nav > a:hover {
+  text-decoration: underline;
+}
+
+.dimmer {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dimmer svg {
+  width: 22px;
+  height: 36px;
+  overflow: visible;
+}
+
+.dimmer .handle {
+  transition: transform 0.7s var(--swing);
+}
+
+.dimmer[aria-checked="false"] .handle {
+  transform: translateY(17px);
+}
+
+@media (max-width: 640px) {
+  .wide-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 370px) {
+  .site-header {
+    gap: 6px;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+  }
+
+  .site-nav {
+    gap: 9px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .narrow-only {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  /* The arch rises between the name and the links, so on a wide window the header needs no height of its own. */
+  .site-header {
+    height: 0;
+    align-items: flex-start;
+    padding: 12px 32px 0;
+  }
+
+  .wordmark {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dimmer .handle {
+    transition: none;
+  }
+}
+
+.ai-button {
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.ai-button:hover {
+  text-decoration: underline;
+}
+
+/* A sheet of paper over the page, for things that need a key or a file. */
+.paper-window {
+  --act: #5e0b27;
+  --act-ink: #fbefe6;
+  width: min(620px, calc(100% - 20px));
+  max-height: calc(100svh - 20px);
+  margin: auto;
+  overflow-y: auto;
+  background: #fbefe6;
+  color: #2a0412;
+  font-weight: 400;
+  white-space: normal;
+}
+
+/* Paper stays pale when the lights are off, so its scroll bars and form fields have to be pale as well. */
+.paper-window,
+.cast-page,
+.slip,
+.sheet,
+.desk,
+.paper {
+  color-scheme: light;
+}
+
+.paper-window::backdrop {
+  background: color-mix(in srgb, #2a0412 72%, transparent);
+}
+
+.paper-window[open] > div {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 4vw, 40px);
+}
+
+.paper-window h2 {
+  max-width: 12ch;
+  color: #5e0b27;
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+}
+
+.paper-window .aside {
+  color: #75404f;
+}
+
+.paper-window :focus-visible {
+  outline-color: #5e0b27;
+}
+
+.window-close {
+  position: absolute;
+  top: clamp(8px, 2vw, 22px);
+  right: clamp(18px, 4vw, 40px);
+}
+
+.ai-form {
+  display: grid;
+  gap: 8px;
+}
+
+.ai-form label {
+  font-weight: 700;
+}
+
+.ai-form .tick {
+  font-weight: 400;
+}
+
+.ai-form :is(select, textarea, input:not([type="checkbox"])) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid #5e0b27;
+  background: #fffaf6;
+}
+
+.ai-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.ai-key a {
+  min-height: 44px;
+  padding-block: 9px;
+}
+
+.ai-form .act {
+  justify-self: start;
+}
+
+.ai-form .doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+}
+
+/* The end of the page: an empty stage with the ghost light. */
+.site-footer {
+  position: relative;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  padding: clamp(46px, 7vw, 100px) max(18px, calc(var(--gutter) + 3.4vw)) 0;
+  background: #1c020b;
+  color: #fbefe6;
+}
+
+.ghost {
+  width: clamp(170px, 24vw, 330px);
+  justify-self: center;
+}
+
+.ghost .glow {
+  fill: #3b0719;
+}
+
+.ghost .pool {
+  fill: #5e0b27;
+}
+
+.ghost .stand {
+  fill: #ffe2a8;
+}
+
+.ghost .lamp {
+  fill: #ffe2a8;
+}
+
+.ghost .cage {
+  fill: none;
+  stroke: #1c020b;
+  stroke-width: 2.5;
+}
+
+.footer-words {
+  display: grid;
+  gap: 26px;
+  padding-bottom: clamp(30px, 5vw, 70px);
+}
+
+.footer-words .display {
+  max-width: 17ch;
+  color: #ffe2a8;
+  font-size: clamp(1.9rem, 4.2vw, 3.9rem);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.contacts.more {
+  margin-top: -18px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.contacts a {
+  display: inline-block;
+  padding-block: 9px;
+}
+
+@media (max-width: 859px) {
+  .contacts {
+    gap: 0 24px;
+  }
+}
+
+.site-footer :focus-visible {
+  outline-color: #ffe2a8;
+}
+
+@media (min-width: 860px) {
+  .site-footer {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .site-footer .ghost {
+    order: 2;
+  }
+}
+
+/* Privacy, set like the script of a play */
+.script {
+  display: grid;
+  gap: 1.9em;
+  max-width: 47rem;
+  font-family: var(--font-code), "Courier New", monospace;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.script span {
+  display: block;
+  text-align: center;
+}
+
+.script dt {
+  font-weight: 700;
+}
+
+.script dt span,
+.script dd span {
+  font-weight: 400;
+}
+
+.script dd {
+  margin-top: 0.9em;
+}
+
+.lost {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 26px;
+}
+
+.lost h1 {
+  max-width: 11ch;
+  margin: 0;
+}
+
+.lost .doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+}

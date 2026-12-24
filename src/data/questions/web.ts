@@ -1,0 +1,192 @@
+import { ALL, EARLY, WORKING, type Question } from "../types";
+
+export const web: readonly Question[] = [
+  {
+    id: "semantic-html",
+    ask: "Why does it matter whether you use a button element or a div with a click handler?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["A button works with the keyboard by itself", "keyboard | tab | enter | space | focus"],
+      ["Screen readers say what it is", "screen reader | blind | accessibility | accessible | announce | assistive"],
+      ["The browser gives behaviour for free", "for free | built in | by default | form | submit | disabled | browser"],
+      ["Other elements that carry meaning", "nav | main | header | heading | h1 | label | link | article | semantic"],
+      ["It is easier to read, for people and search engines", "search engine | seo | easier to read | readable | clear | maintain"],
+    ],
+    model:
+      "A div is only a box. If I make it clickable, it works with a mouse and with nothing else. A button can be reached with Tab, pressed with Enter or Space, disabled, and a screen reader says “button”. I would have to build all of that by hand for a div, and I would forget something. The same is true for other elements: nav, main, headings and labels tell machines what a part means. It costs nothing and helps people, tests and search engines.",
+    slip: "Saying that it is only about SEO. The first reason is that people can use the page.",
+    next: "When is a link right, and when is a button right?",
+  },
+  {
+    id: "box-model",
+    ask: "Explain the CSS box model.",
+    kind: "explain",
+    levels: ["fresher"],
+    points: [
+      ["Content, padding, border, margin, from inside to outside", "content & padding & border & margin | padding & border & margin"],
+      ["By default the width is only the content", "only the content | content-box | content box | width does not include | added to the width"],
+      ["box-sizing: border-box includes padding and border", "border-box | border box | box-sizing | box sizing"],
+      ["Vertical margins can collapse", "collapse | margins meet | larger margin | vertical margin"],
+    ],
+    model:
+      "Every element is a box. Inside is the content, around it the padding, then the border, and outside the margin, which keeps distance from other boxes. By default, width means only the content, so a box of 300 pixels with 20 pixels of padding on each side is 340 wide. That is why most projects set box-sizing to border-box, and then 300 means 300 with padding and border. One surprise: the vertical margins of two blocks do not add up, the larger one wins. That is called margin collapse.",
+    slip: "Mixing up padding and margin. Padding is inside and shows the background, margin is outside.",
+    next: "Why do margins not collapse inside a flex container?",
+  },
+  {
+    id: "flex-vs-grid",
+    ask: "When do you use Flexbox, and when CSS Grid?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Flexbox works in one direction", "one direction | one dimension | row or column | one dimensional | single row"],
+      ["Grid works in rows and columns at once", "rows and columns | two dimension | two dimensional | both directions"],
+      ["An example for Flexbox", "navigation | nav | menu | buttons | toolbar | center | centre | header"],
+      ["An example for Grid", "page layout | gallery | cards | dashboard | layout of the page | calendar"],
+      ["They can be combined", "combine | together | inside a grid | both | mix"],
+    ],
+    model:
+      "Flexbox is for one direction. I use it for a menu, for a row of buttons, or to centre something. The content decides how much space each item gets. Grid is for two directions at once. I define rows and columns first and then place things in them, for example the layout of a page or a photo gallery. Often I use both: the page is a grid, and the header inside it is a flex row, because they solve different problems and neither is better. If I start counting items to make a second line fit, I should have used grid.",
+    slip: "Saying that Grid is newer and therefore better. They solve different problems.",
+    next: "How do you make a gallery that fits as many columns as possible without a media query?",
+  },
+  {
+    id: "state-vs-props",
+    ask: "In React, what is the difference between state and props?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Props come from the parent", "from the parent | parent | passed | pass down | from outside | arguments"],
+      ["A component does not change its props", "read only | read-only | cannot change | does not change | immutable"],
+      ["State belongs to the component and can change", "own | belongs to | inside the component | usestate | can change | remembers | local"],
+      ["Changing state renders the component again", "render | re-render | update the screen | updates"],
+      ["If two components need it, move the state up", "lift | move it up | common parent | shared | nearest parent | parent holds"],
+    ],
+    model:
+      "Props are what a component receives from its parent, like the arguments of a function. It reads them and does not change them. State is what a component remembers by itself, for example if a menu is open. When I set state, React renders the component again. If two components need the same value, I move the state to their nearest common parent and pass it down as props, together with a function to change it. I try to keep little state and calculate the rest while rendering.",
+    slip: "Copying props into state. Then you have two versions of the truth, and one of them gets old.",
+    next: "When would you use context instead of props?",
+  },
+  {
+    id: "react-rerender",
+    ask: "Why does a React component render again, and what do you do when it happens too often?",
+    kind: "explain",
+    levels: WORKING,
+    points: [
+      ["Its own state changes", "state changes | state change | set state | setstate | own state"],
+      ["Its parent renders, or a context it reads changes", "parent renders | parent | context"],
+      ["Rendering does not always change the page", "dom | does not mean | compare | virtual | diff | cheap | only the difference | only touches | touches the parts | parts & differ | only changes what"],
+      ["Measure first", "profiler | measure | devtools | first check | slow"],
+      ["Keep state close to where it is used", "closer | close to | move state down | split | smaller components | children"],
+      ["Memoise, by hand or with the React Compiler", "memo | usememo | usecallback | compiler"],
+    ],
+    model:
+      "A component renders when its state changes, when its parent renders, or when a context it reads changes. That is often fine, because React only touches the parts of the page that differ. If something feels slow, I measure with the Profiler first. Usually the cause is state that lives too high, so typing in one field renders the whole page. I move the state down, or pass the slow part in as children. Then there is memo and useMemo, and with the React Compiler most of that happens by itself.",
+    slip: "Putting useMemo and useCallback everywhere before measuring anything.",
+    next: "Why does passing a new object as a prop break memo?",
+  },
+  {
+    id: "use-effect",
+    ask: "What is useEffect for, and when do you not need it?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["To keep something outside React in step with the component", "outside | external | sync | synchronise | subscription | timer | connection | event listener | browser api"],
+      ["It runs after rendering, when its dependencies changed", "after render | after rendering | dependency | dependencies | array"],
+      ["Clean up after yourself", "cleanup | clean up | unsubscribe | return a function | clear | remove"],
+      ["Not needed for values you can calculate", "calculate | derive | derived | while rendering | during render | filter"],
+      ["Not needed for reacting to a click", "event handler | click | user action | handler"],
+    ],
+    model:
+      "useEffect connects a component to something outside React: a timer, a chat connection, a map library. It runs after rendering, whenever one of its dependencies has changed, and the function I return cleans up, for example closes the connection. I do not need it for values that I can calculate, like a filtered list. That belongs into the rendering itself. And I do not need it for reactions to a click, that belongs into the event handler. For loading data I prefer the framework or a library, because they also handle caching and requests that arrive in the wrong order.",
+    slip: "Using effects to copy one state into another. It renders twice and causes loops.",
+    next: "A search shows old results when I type fast. What is going on?",
+  },
+  {
+    id: "list-keys",
+    ask: "Why does React want a key for list items, and why is the index often a bad key?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["A key tells React which item is which", "which item | identity | identify | recognise | same item | tell apart"],
+      ["So it can keep the state of an item when the list changes", "state | input | keeps | preserve | text field | focus"],
+      ["The index changes when items are added, removed or sorted", "index changes | sorted | removed | added | order | insert | delete | reorder"],
+      ["Use a stable id from the data", "id | stable | unique | database | from the data"],
+      ["The index is fine for a list that never changes", "never change | static | fixed | not reorder | fine if"],
+    ],
+    model:
+      "The key tells React which item is which when the list changes. If I delete the first of three rows, React can see that rows two and three are still there and keeps what the person typed in them. With the index as key, row two suddenly becomes row one. React believes that the last row was deleted, and the typed text stands beside the wrong name. So I use a stable id from the data. For a list that never changes its order, the index does no harm.",
+    slip: "Using Math.random() as a key. Then every item is new on each render, and everything is thrown away.",
+    next: "How can you use a key on purpose to reset a form?",
+  },
+  {
+    id: "slow-page",
+    ask: "A web page loads slowly. How do you make it faster?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Measure first, on a normal phone", "measure | lighthouse | core web vitals | network tab | devtools | lcp | phone | profile"],
+      ["Images: right size, modern format, lazy loading", "image | webp | avif | lazy | compress | picture"],
+      ["Send less JavaScript", "less javascript | code splitting | split | bundle | unused | library | defer | javascript & later | javascript & not needed"],
+      ["Cache, and serve files from nearby", "cache | cdn | cache header | nearby | edge"],
+      ["Look at the server and the data too", "server | database | api | response time | query | backend | ttfb"],
+      ["Keep the page from jumping", "layout shift | jump | cls | width and height | font"],
+    ],
+    model:
+      "I measure first, with Lighthouse and with the network tab slowed down to a normal phone. I want to know what the largest thing on the first screen waits for. Very often it is an image, so I serve the right size in AVIF or WebP and load the others lazily. Then I look at the JavaScript and load what is not needed at the start only later. Images get a width and a height, so that the page does not jump. Static files come from a CDN with long caching. If the HTML itself is late, the problem is the server or a database query. After every change I measure again.",
+    slip: "Giving a list of tricks without the first step. Without measuring you may fix the wrong thing.",
+    next: "What do LCP, INP and CLS stand for, and which one would you fix first?",
+  },
+  {
+    id: "accessible-page",
+    ask: "How do you make sure that people with disabilities can use your page?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["The right HTML elements and headings", "semantic | html element | button | heading | landmark | native"],
+      ["Everything works with the keyboard, and the focus is visible", "keyboard | tab | focus | without a mouse"],
+      ["Labels for fields and text for images", "label | alt | alternative text | description | aria"],
+      ["Enough contrast, and not only colour", "contrast | colour | color | large text | zoom"],
+      ["Test with tools and with people", "test | axe | screen reader | nvda | voiceover | lighthouse | real people"],
+    ],
+    model:
+      "I start with the right elements, because buttons, links, headings and labels bring most of it for free. Then I put the mouse away and use the page with the keyboard. I must reach everything and always see where I am. Every field has a label, and images that carry information have a text. I check the contrast, and I never show an error only in red. Automatic tools like axe find maybe a third to a half of the problems, so I also listen to the page with a screen reader, and best is to watch real people use it.",
+    slip: "Adding ARIA to everything. No ARIA is better than wrong ARIA.",
+    next: "How would you make a pop-up window accessible?",
+  },
+  {
+    id: "browser-storage",
+    ask: "What is the difference between cookies, localStorage and sessionStorage?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Cookies travel to the server with every request", "every request | sent to the server | server | sent with | headers"],
+      ["localStorage stays until someone deletes it", "stays | until deleted | persist | after closing | permanent | no expiry"],
+      ["sessionStorage ends with the tab", "tab | session ends | closed"],
+      ["Sizes: about 4 KB against about 5 MB", "4 kb | 4kb | 5 mb | 5mb | small | size | larger"],
+      ["Scripts can read both storages, so no secrets there", "xss | script | httponly | http only | secret | token | sensitive | steal"],
+    ],
+    model:
+      "A cookie is small, about 4 kilobytes, and the browser sends it to the server with every request, so it fits a login session. With HttpOnly, JavaScript cannot read it, which protects it from injected scripts. localStorage holds about 5 megabytes, stays after closing the browser and never leaves it by itself. I use it for a theme or a draft. sessionStorage is the same, but it belongs to one tab and ends with it. I do not put login tokens into either storage, because any script on the page can read them.",
+    slip: "Storing a login token in localStorage because a tutorial did.",
+    next: "What does the SameSite setting of a cookie do?",
+  },
+  {
+    id: "cross-site-scripting",
+    ask: "What is cross-site scripting, and how do you prevent it?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Someone gets their own script to run on your page", "inject | their script | attacker | malicious script | run javascript | script tag"],
+      ["It comes in through text from users", "comment | input | user | form | url | name | search | text"],
+      ["What it can do", "steal | session | cookie | as the user | logged in | password | send | in their name | in his name | in the name of | act as"],
+      ["Show text as text, not as HTML", "escape | text not html | textcontent | encode | framework | react escapes | innerhtml | dangerouslysetinnerhtml"],
+      ["More layers: cleaning, a content security policy, HttpOnly cookies", "sanitise | sanitize | dompurify | csp | content security policy | httponly"],
+    ],
+    model:
+      "Cross-site scripting means that an attacker gets their own script to run on my page. For example, someone writes a script tag into a comment, and my site shows the comment as HTML. The script then runs for every visitor and can act in their name. The main defence is to show text as text. React does that by itself, and the danger comes back when I use dangerouslySetInnerHTML. If I must show HTML from users, I clean it with a library like DOMPurify. A content security policy and HttpOnly cookies limit the damage if something slips through.",
+    slip: "Filtering the word “script” from the input. Attackers know dozens of ways around that.",
+    next: "How is this different from cross-site request forgery?",
+  },
+];

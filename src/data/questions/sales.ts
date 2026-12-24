@@ -1,0 +1,161 @@
+import { ALL, EARLY, type Question } from "../types";
+
+export const sales: readonly Question[] = [
+  {
+    id: "sell-me-this-pen",
+    ask: "Sell me this pen.",
+    kind: "talk",
+    levels: ALL,
+    points: [
+      ["Ask before you talk", "when did you | do you | how often | what do you | which pen | may i ask | tell me | how do you"],
+      ["Find a need", "need | important to you | annoy | problem | sign | write | matters | used"],
+      ["Connect the pen with that need", "so | that is why | this pen | because you | for you | then this"],
+      ["Ask for the decision", "would you like | shall i | can i | take it | try it | buy | one or two | order"],
+    ],
+    model:
+      "First I would ask: “When did you last use a pen for something important?” You say that you sign contracts with clients. “And has a pen ever failed you in front of one?” It has, and it was embarrassing. Then I would say: “This one has a gel tip that writes at once, also after a week in your pocket, and it does not smear when you turn the page. It is a small thing, but your client looks at your hand in that moment. Would you like to sign something with it now, and keep it if you like it?” I ask first, because nobody buys a pen. They buy what it does for them.",
+    slip: "Describing the pen: “It is blue and writes very smoothly.” They test whether you ask questions.",
+    next: "I already have ten pens. Why should I take yours?",
+  },
+  {
+    id: "too-expensive",
+    ask: "A customer says: “It is too expensive.” What do you answer?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Stay calm and ask what they compare it with", "compared to | compare | compared with | what do you mean | ask | too expensive for"],
+      ["Find out if it is the price or the value", "value | budget | really the price | other reason | behind | not sure"],
+      ["Show what it brings or saves, in their numbers", "saves | brings | # | per day | per month | cost of not | return | hours"],
+      ["Change the offer, not only the price", "smaller | package | instead | without | start with | payment | pay monthly | something in return"],
+      ["Be ready to say no", "say no | not the right | walk away | fair | honest | no discount | lowest | does not fit | not fit"],
+    ],
+    model:
+      "I do not lower the price at once. I ask: “Compared with what?” Sometimes they have another offer, sometimes the money is there only next month, and sometimes they do not see yet what they get. If it is the value, I use their own numbers: “You told me that two people type invoices for three hours a day. This saves about 40 hours a month.” If the budget is really fixed, I make the package smaller, not only the price. And if it does not fit, I say so honestly. They remember that, and they come back.",
+    slip: "Giving a discount within ten seconds. Then the first price looks like a lie.",
+    next: "They ask for 20 percent, or they go to your competitor. What now?",
+  },
+  {
+    id: "find-new-customers",
+    ask: "How would you find your first twenty customers for a new product?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Describe exactly who needs it most", "who needs | ideal customer | exactly | kind of | industry | size | type of | segment | best customer | describe the"],
+      ["Start with people you can reach", "network | know | friends | former | recommend | contact | introduction | referral"],
+      ["Go where they are", "linkedin | event | association | visit | market | group | where they | trade fair | call"],
+      ["Write or call personally, with a reason", "personal | call | message | reason | research | short | not a mass | noticed"],
+      ["Ask happy customers for the next name", "ask for | recommend | next name | referral | who else"],
+      ["Keep a list and follow up", "list | crm | follow up | again | three times | track | remind"],
+    ],
+    model:
+      "I describe the best customer in one sentence, for example “dental clinics with two to five chairs that still write appointments on paper”. Then I make a list of a hundred in my city. I start with anyone who can introduce me, because a warm contact is worth ten cold ones. The others I call or visit with one true observation: “Your phone was busy three times this morning.” I ask for ten minutes, not for a contract. I follow up at least three times, politely, and I note everything. After the first happy clinic I ask: “Who else has this problem?”",
+    slip: "“I would run ads and post on social media.” For the first twenty, talk to people.",
+    next: "Eighteen of the first twenty calls say no. What do you change?",
+  },
+  {
+    id: "missed-target",
+    ask: "It is the 20th of the month and you are at half of your target. What do you do?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Look at the numbers: how many calls, talks and offers", "numbers | how many | calls | conversion | pipeline | offers | meetings | funnel"],
+      ["Work on the offers that are closest to a yes", "closest | open offers | nearly | hot | warm | likely | almost | close to"],
+      ["Tell your manager early, with a plan", "manager | tell | early | plan | honest | forecast | ask for help"],
+      ["Contact old customers", "existing | old customers | former | upsell | last year | again | renew"],
+      ["No pressure tricks", "pressure | honest | not lie | trust | not promise | discount | long term"],
+      ["Change something for next month", "next month | earlier | every week | learn | habit | change | from now on"],
+    ],
+    model:
+      "First I look at my numbers. Did I have too few talks, or enough talks and too few yeses? Those are two different problems. For the ten days that are left, I take the offers that are closest to a decision and ask each one what is still missing. I also call customers who bought last year. I tell my manager today, with a plan and a number that I believe in, not on the 30th. I do not promise things that we cannot keep, because one angry customer costs more than one missed target. And next month I check on the 7th, not on the 20th.",
+    slip: "“I would just work harder.” Say on what, and say it before the month ends.",
+    next: "Your manager tells you to give discounts to reach the number. What do you think?",
+  },
+  {
+    id: "angry-customer",
+    ask: "A customer calls and shouts at you. Show me how you handle it.",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Let them finish", "let them | finish | listen | not interrupt | quiet | let him | let her"],
+      ["Say sorry and show that you understand", "sorry | understand | i see | apologise | must be | frustrating"],
+      ["Ask for the facts and say them back", "order number | what happened | repeat | when | facts | summarise | right"],
+      ["Say what you will do and by when", "i will | by | today | within | call you back | hour | tomorrow | until"],
+      ["Keep the promise, also when there is no news", "call back | keep | promise | follow up | update | even if | no news"],
+      ["Do not take it personally", "personal | calm | not angry at me | breathe | situation"],
+    ],
+    model:
+      "I let her finish, because nobody listens while they are shouting. Then I say: “You waited two weeks for a birthday present, and it did not come. I am sorry. I would be angry too.” I ask for the order number and repeat the facts. Then I say exactly what happens now: “I will talk to the delivery company and call you before five o'clock.” And I call before five, even if I have no news. I stay calm, because she is angry about the situation and not about me. After the call I tell the team, because she is probably not the only one.",
+    slip: "“Please calm down.” Nobody in history has calmed down because of that sentence.",
+    next: "The customer starts to insult you. What do you do?",
+  },
+  {
+    id: "sales-steps",
+    ask: "What steps does a sale have, from the first contact to the signature and after?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Find and choose the right contacts", "find | prospect | lead | qualify | right contacts | list"],
+      ["Understand the need", "need | questions | discover | understand | listen | problem"],
+      ["Show how you solve it", "show | demo | present | offer | solution | proposal"],
+      ["Deal with doubts", "doubt | objection | questions | concerns | negotiat | price"],
+      ["Close, and look after them", "close | sign | contract | decision | order | agreement"],
+      ["The sale is not over at the signature", "after | follow up | stay in touch | support | renew | recommend | happy"],
+    ],
+    model:
+      "First I find people who could need it, and I check early if they have the problem, the budget and the right to decide. Then I ask and listen, and this should be the longest part. After that I show how we solve exactly their problem, not everything we have. They will have doubts, and that is good, because a doubt means that they are thinking about it. I answer, and I ask for the decision clearly. After the signature I call in the first weeks to see if it works. That is where the next order and the next recommendation come from.",
+    slip: "Skipping the questions and starting with the presentation.",
+    next: "How do you notice early that someone will never buy?",
+  },
+  {
+    id: "b2b-vs-b2c",
+    ask: "What is different when you sell to companies instead of private persons?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Several people decide", "several people | many people | committee | boss | more than one | decision maker | departments | who decides"],
+      ["It takes longer", "longer | months | weeks | slow | sales cycle | process"],
+      ["Reasons: money, risk, time saved", "return | risk | save | roi | cost | efficient | numbers | profit"],
+      ["Contracts, larger sums, long relations", "contract | larger | relationship | long term | invoice | bigger | renewal"],
+      ["Feelings count on both sides", "feeling | trust | emotion | still people | afraid | also human"],
+    ],
+    model:
+      "When a person buys shoes, one person decides, often in minutes and with the heart. When a company buys software, I talk to the user, the boss, the IT and the purchasing team, and each of them has another question. It can take months. The reasons are money saved, less risk and less work, so I need numbers and references. The sums are larger, and the relation lasts for years. But they are still people. A manager who is afraid to look foolish will not sign, no matter how good the numbers are.",
+    slip: "Saying that companies decide only by facts.",
+    next: "How do you find out who really decides in a company?",
+  },
+  {
+    id: "prepare-first-meeting",
+    ask: "How do you prepare for a first meeting with a possible customer?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Read about the company and the person", "website | linkedin | news | read | research | company | person"],
+      ["Have an idea what their problem could be", "problem | guess | assumption | idea | challenge | their industry | competitor"],
+      ["Prepare questions, not a speech", "questions | ask | not a speech | listen | open question"],
+      ["Bring a fitting example", "example | reference | similar customer | case | story | another customer"],
+      ["Know what you want at the end", "goal | next step | at the end | want to reach | agree on | date | second meeting"],
+      ["Check the simple things", "time | place | link | who will be there | printed | battery | early | names"],
+    ],
+    model:
+      "I spend about half an hour. I read their website and the latest news, and I look up the person I will meet. I write down one guess, for example “they opened three branches this year, so training new staff may be a problem”. Then I prepare five questions and one short story about a similar customer. I decide what a good end would be, usually a date for the next step with the person who decides. And I check the simple things: how to say the name, the address or the video link, who else is coming. In the meeting I want to talk less than half of the time.",
+    slip: "Preparing twenty slides about your own company.",
+    next: "In the meeting you notice that your guess was wrong. What do you do?",
+  },
+  {
+    id: "upsell-vs-cross-sell",
+    ask: "What are upselling and cross-selling, and when do they annoy people?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["Upselling: a better or larger version", "better version | larger | upgrade | bigger | higher | more expensive"],
+      ["Cross-selling: something that goes with it", "goes with | addition | additional | accessory | extra product | together | also"],
+      ["An example of each", "phone | case | fries | insurance | burger | laptop | for example | shoes | coffee"],
+      ["It must help the customer", "help | useful | need | makes sense | their benefit | honest | fits"],
+      ["Annoying: too early, too much, not fitting", "annoy | pushy | too much | not fit | too early | pressure | every time"],
+    ],
+    model:
+      "Upselling means offering a better version of the same thing, for example the phone with more storage. Cross-selling means offering something that goes with it, like a case. Both are fine when they help. If a customer tells me that she films her children a lot, more storage saves her trouble, and I should say it. It annoys people when it comes before their first question is answered, when it does not fit, or when they have to say no four times. My test is simple: would I recommend it to a friend who told me the same?",
+    slip: "Talking only about higher sales. Say what the customer gets from it.",
+    next: "Your company pays a bonus for insurance that few customers need. What do you do?",
+  },
+];

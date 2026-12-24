@@ -1,0 +1,176 @@
+import { ALL, EARLY, WORKING, type Question } from "../types";
+
+export const devops: readonly Question[] = [
+  {
+    id: "container-vs-vm",
+    ask: "What is a container, and how is it different from a virtual machine?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["A container packs an app with everything it needs", "everything it needs | dependencies | packs | package | libraries | image"],
+      ["Containers share the kernel of the host", "share the kernel | host kernel | same kernel | share the operating system | host os | kernel"],
+      ["A virtual machine brings its own operating system", "own operating system | guest os | full operating system | hypervisor | own os | whole operating system | complete operating system | whole system | operating system of its own"],
+      ["Containers start faster and are smaller", "seconds | faster | smaller | lightweight | lighter | megabytes"],
+      ["Virtual machines separate more strictly", "isolation | isolated | stronger | more secure | separate | security"],
+      ["The same image runs everywhere", "works on my machine | same everywhere | runs everywhere | same way | laptop and server | consistent"],
+    ],
+    model:
+      "A container packs an application with its libraries and settings into one image, and that image runs the same way on my laptop and on the server. Containers share the kernel of the host, so they start in a second or so and are small. A virtual machine brings a complete operating system of its own. It is heavier and slower to start, but the wall between two machines is stronger. In the cloud people often use both: containers that run inside virtual machines.",
+    slip: "Calling a container “a small virtual machine”. The shared kernel is the difference they want to hear.",
+    next: "What happens to the data inside a container when you delete it?",
+  },
+  {
+    id: "ci-cd",
+    ask: "What is CI/CD, and what would you put into a pipeline?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Every change is built and tested automatically", "automatically | every change | every commit | each push | build | integration"],
+      ["Then it is released in the same way each time", "deploy | release | delivery | same way | deployment | ship"],
+      ["The steps, in order", "lint | unit test | build | scan | staging | tests | step"],
+      ["Fast feedback, so small changes", "fast | minutes | feedback | small changes | early | quickly"],
+      ["A way back", "roll back | rollback | previous version | undo | revert | go back | way back | last good version | last version"],
+    ],
+    model:
+      "Continuous integration means that every change is built and tested automatically within minutes, so a mistake is found while I still remember what I did. Continuous delivery means that a tested version can go live at any time, in the same way, without copying files by hand. For example, my pipeline checks the style, runs the fast tests, builds one image, scans it for known security problems, puts it on a test system and runs a few tests through the browser. After that it goes live, sometimes after a click by a person. The part people forget is the way back: the last good version must be one click away.",
+    slip: "Listing tool names such as Jenkins or GitHub Actions without saying what the pipeline does.",
+    next: "Your pipeline takes 40 minutes. How do you make it faster?",
+  },
+  {
+    id: "kubernetes",
+    ask: "What problem does Kubernetes solve, and when is it too much?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["It runs containers on many machines", "many machines | cluster | nodes | many servers | containers | orchestrat"],
+      ["You describe the wanted state, and it keeps it", "desired state | wanted state | describe | declare | yaml | keeps"],
+      ["It restarts what fails and adds copies", "restart | self healing | scale | replica | copies | crashes"],
+      ["Updates without an outage", "rolling update | without downtime | one after the other | outage | rollout"],
+      ["Too much for a small app", "small | too much | complex | overkill | one server | simple app | not need | managed"],
+    ],
+    model:
+      "Kubernetes runs containers on a group of machines. I describe what I want, for example three copies of the shop and one of the worker, and it makes sure that this is true. If a machine dies, it starts the copies somewhere else. It can add copies under load, and it replaces old versions step by step without an outage. The smallest unit is a pod, which holds one or a few containers. For a small app with one team it is too much. A single server or a managed platform is cheaper and needs less knowledge.",
+    slip: "Recommending it for everything. Knowing when not to use it sounds more experienced.",
+    next: "What is the difference between a liveness and a readiness probe?",
+  },
+  {
+    id: "merge-vs-rebase",
+    ask: "In Git, what is the difference between merge and rebase?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Merge joins two branches and keeps both histories", "merge commit | keeps | joins | both histories | history as it was | combine"],
+      ["Rebase puts your commits on top of the other branch", "on top | replay | moves | new base | linear | straight line"],
+      ["Rebase writes new commits", "rewrites | new commits | changes history | new hash | rewrite history | writes them again | commits are new | written again"],
+      ["Never rebase commits that others already use", "shared | others | pushed | public | team | force push | colleagues"],
+      ["What you do in daily work", "i use | usually | in my team | before | pull request | feature branch | squash"],
+    ],
+    model:
+      "Merge joins two branches with a merge commit, and the history stays exactly as it happened. Rebase takes my commits and writes them again on top of the other branch, so the history becomes a straight line that is easy to read. The commits are new ones, so I never rebase something that others already work with. In daily work I rebase my own small branch onto main before I open a pull request, and the team merges it. If something goes wrong, git reflog still knows the old commits.",
+    slip: "Saying that one of them is always right. Say when you use which, and name the danger with shared branches.",
+    next: "You have a conflict in the middle of a rebase. What do you do?",
+  },
+  {
+    id: "site-is-down",
+    ask: "It is 2 a.m. and the website is down. What do you do first?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Check what is really broken, and for whom", "check | everyone | who is affected | scope | confirm | is it only | from outside | which part"],
+      ["Tell people", "tell | inform | status page | team | communicate | message | manager | update"],
+      ["Ask what changed", "what changed | last deploy | recent | release | change | deployed"],
+      ["Bring it back first, find the cause later", "roll back | rollback | restore | bring it back | restart | first restore | previous version"],
+      ["Look at logs, numbers and the usual suspects", "logs | metrics | monitoring | disk | certificate | database | dns | memory | dashboard"],
+      ["Learn from it without blaming", "post mortem | postmortem | blame | learn | afterwards | review | root cause | write down"],
+    ],
+    model:
+      "First I check from outside what is broken: the whole site, or only the login? For everyone? Then I write one line to the team, so nobody works twice. The best question is what changed last. If there was a release an hour ago, I roll it back before I understand the bug, because users come first. If nothing changed, I look at the usual suspects: a full disk, an expired certificate, the database, a provider that is down. When the site is back, I write down the times and causes. The next day we talk about it without blame and fix what allowed it to happen.",
+    slip: "Searching for the cause for an hour while a rollback would have taken two minutes.",
+    next: "The rollback does not help. What next?",
+  },
+  {
+    id: "infrastructure-as-code",
+    ask: "What does “infrastructure as code” mean, and why is it useful?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Servers and settings are described in files", "files | described | written | code | terraform | config"],
+      ["The files are reviewed and have a history", "git | version control | review | history | who changed | pull request"],
+      ["You can build the same environment again", "same | again | repeat | reproduce | identical | test environment | rebuild | second"],
+      ["Changes by hand cause differences", "by hand | manual | drift | click | console | difference | forgotten"],
+      ["Look at the plan before you apply it", "plan | preview | before applying | apply | careful | state"],
+    ],
+    model:
+      "It means that servers, networks and settings are described in files, for example with Terraform, instead of being clicked together in a console. The files live in Git, so every change is reviewed and I can see who changed what and why. I can build a test environment that is the same as the live one, and rebuild everything after a disaster. The rule is that nobody changes things by hand any more, or reality and files drift apart. Before I apply a change, I read the plan, because one line can delete a database.",
+    slip: "Forgetting the state file. It holds what Terraform believes to exist, and it may contain secrets.",
+    next: "Someone changed a firewall rule by hand. What happens at the next run?",
+  },
+  {
+    id: "blue-green-canary",
+    ask: "How do you release a new version without an outage?",
+    kind: "explain",
+    levels: WORKING,
+    points: [
+      ["Blue-green: two complete copies, then switch", "blue green | blue-green | two environments | two copies | switch"],
+      ["Canary: a few users first", "canary | few users | small part | percent | five percent | 5% | gradually"],
+      ["Rolling: replace servers one after the other", "rolling | one after the other | one by one | step by step"],
+      ["Watch the numbers and go back quickly", "watch | error rate | metrics | roll back | monitor | go back | compare"],
+      ["The database must work with both versions", "database | migration | both versions | backward | compatible | schema | old version"],
+    ],
+    model:
+      "There are three common ways. Rolling means that servers are replaced one after the other. Blue-green means that the new version runs beside the old one, and I switch all traffic at once and can switch back in seconds. Canary means that five percent of the users get the new version first, and I compare errors and speed before I go on. The hard part is the database, because for a while both versions run. So I first add the new column, then release the code, and remove the old column much later.",
+    slip: "Forgetting the database. Code can be rolled back in a minute, deleted columns cannot.",
+    next: "How do feature flags fit into this?",
+  },
+  {
+    id: "disk-full",
+    ask: "A Linux server says “No space left on device”. How do you find the reason?",
+    kind: "explain",
+    levels: EARLY,
+    points: [
+      ["df shows which disk is full", "df | which disk | which partition | file system"],
+      ["du shows which folder is large", "du | largest folder | which folder | biggest | folder size"],
+      ["Logs are often the reason", "log | /var/log | log rotation | logrotate"],
+      ["Deleted files can still take space while a program holds them open", "deleted | lsof | still open | held open | restart the service"],
+      ["Stop it from happening again", "rotate | alert | monitor | clean up | limit | again | automatic"],
+    ],
+    model:
+      "I start with df -h to see which disk is full. Then I go down with du -sh on the folders and follow the largest one. Very often it is a log file under /var/log, old Docker images or backups. If the numbers of df and du do not match, a program still holds a deleted file open. lsof shows it, and restarting that service frees the space. If df shows free space, I check df -i, because a disk can also run out of inodes. Then I set up log rotation and an alert at 80 percent.",
+    slip: "Deleting large files right away. Look at what they are, or you delete the database.",
+    next: "How do you empty a log file that a running program is writing to?",
+  },
+  {
+    id: "keep-secrets-safe",
+    ask: "Where do you keep passwords and API keys for an application?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Never in the code or in Git", "not in git | never in git | not in the code | repository | hard code | commit"],
+      ["In environment variables or a secret store", "environment variable | secret manager | vault | secrets manager | key vault | secret store"],
+      ["Each app gets only what it needs", "least privilege | only what it needs | separate | per environment | limited | different key"],
+      ["Change them from time to time", "rotate | rotation | change them | expire | regularly"],
+      ["If one leaks, replace it at once", "leak | replace | revoke | new key | history | deleting is not enough | already seen"],
+    ],
+    model:
+      "Not in the code and not in Git. The application reads them when it starts, from environment variables or better from a secret store like Vault or the one of the cloud provider, which also records who read what. Test and live systems have different keys, and every key can do only what that app needs. I change them regularly, best automatically. If a key ends up in Git, I replace it first. Deleting the commit is not enough, because it stays in the history, and bots find such keys within minutes.",
+    slip: "Removing the key with a new commit and feeling safe.",
+    next: "How does a new developer in your team get the keys they need?",
+  },
+  {
+    id: "monitoring",
+    ask: "What do you monitor in a running service, and when should an alarm wake someone up?",
+    kind: "explain",
+    levels: ALL,
+    points: [
+      ["Errors, speed and traffic", "error rate | errors | latency | response time | traffic | requests"],
+      ["How full things are", "saturation | cpu | memory | disk | connections | full | capacity"],
+      ["Logs, numbers and traces answer different questions", "logs | metrics | traces | tracing"],
+      ["Wake someone only when users feel it and a person can act", "users feel | users notice | act | action | customer | symptom | wake"],
+      ["Too many alarms are ignored", "too many | noise | ignore | false alarm | alert fatigue | ten alarms | stop reading | many alarms | stop looking"],
+    ],
+    model:
+      "I watch four things: how many requests come in, how many fail, how long they take, and how full the system is. Metrics tell me that something is wrong, logs tell me what happened, and traces show in which service the time was lost. An alarm at night needs two conditions: users feel it, and a person can do something about it now. “Two percent of all payments fail” wakes someone. “CPU at 85 percent” is a note for the morning. If people get ten alarms a night, they stop reading them, so I would rather delete an alarm than get used to it.",
+    slip: "Alarms on every number that exists. Fewer and better ones catch more.",
+    next: "How would you notice that your monitoring itself is down?",
+  },
+];

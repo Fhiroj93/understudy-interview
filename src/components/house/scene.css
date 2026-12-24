@@ -1,0 +1,342 @@
+/* A question on the stage. The side padding keeps the words clear of the open curtain. */
+.scene {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: clamp(12px, 2.2cqw, 26px);
+  min-width: 0;
+  padding: calc(var(--rise) * 0.36 + 50px) calc(9cqw + 26px) 34px;
+}
+
+.scene-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  font-weight: 600;
+}
+
+.scene-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.time {
+  min-width: 2.4em;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.time[data-over] {
+  font-size: 1.06rem;
+}
+
+.scene :focus-visible {
+  outline-color: var(--set-ink);
+}
+
+.ask {
+  animation: fly-in 0.95s 0.12s var(--swing) backwards;
+}
+
+.ask-words {
+  max-width: 24ch;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.75rem, 5cqw, 4.1rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.ask-words[data-long] {
+  max-width: 34ch;
+  font-size: clamp(1.45rem, 3.7cqw, 3rem);
+}
+
+.ask-words [data-read] {
+  background: var(--set-ink);
+  color: var(--set);
+}
+
+/* The question before this one goes up into the flies. */
+.gone {
+  position: absolute;
+  top: calc(var(--rise) * 0.36 + 100px);
+  left: calc(9cqw + 26px);
+  animation: fly-out 0.5s cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+}
+
+@keyframes fly-in {
+  from {
+    transform: translateY(calc(-100% - 220px));
+  }
+}
+
+@keyframes fly-out {
+  to {
+    transform: translateY(calc(-100% - 260px));
+    visibility: hidden;
+  }
+}
+
+.ask-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 6px;
+}
+
+.whispers {
+  margin-top: 4px;
+  padding-left: 1.1em;
+  font-size: 1.1rem;
+  list-style: "“";
+}
+
+.whispers li {
+  padding-left: 0.2em;
+}
+
+/* The paper that takes the answer comes up through the floor. */
+.sheet {
+  --act: #5e0b27;
+  --act-ink: #fbefe6;
+  align-self: end;
+  display: grid;
+  min-width: 0;
+  padding: 18px 24px 20px;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  animation: come-up 0.7s 0.2s var(--land) backwards;
+}
+
+.sheet :focus-visible {
+  outline-color: #5e0b27;
+}
+
+@keyframes come-up {
+  from {
+    transform: translateY(calc(100% + 40px));
+  }
+}
+
+.sheet > label {
+  font-weight: 700;
+}
+
+.sheet textarea {
+  width: 100%;
+  min-height: 7.6em;
+  field-sizing: content;
+  max-height: 46svh;
+  padding: 6px 0;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.sheet textarea:focus-visible {
+  outline: none;
+}
+
+.sheet:has(textarea:focus-visible) {
+  outline: 3px solid var(--set-ink);
+  outline-offset: 3px;
+}
+
+::placeholder {
+  color: var(--sheet-quiet);
+  opacity: 1;
+}
+
+.guess {
+  color: var(--sheet-quiet);
+  font-size: 1.2rem;
+}
+
+.sheet-status:empty {
+  display: none;
+}
+
+.sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+
+.sheet-bar .sheet-count {
+  flex: 1;
+  color: var(--sheet-quiet);
+}
+
+.sheet-hint {
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.mic {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 1.1em 0.4em 0.9em;
+  border: 2px solid #5e0b27;
+  color: #5e0b27;
+  font-weight: 700;
+}
+
+.mic:hover,
+.mic[aria-pressed="true"] {
+  background: #ffe2a8;
+}
+
+.mic svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mic-note {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 16px 18px;
+  background: #ffe2a8;
+  color: #2a0412;
+}
+
+.mic-note select {
+  padding: 4px 6px;
+  border-bottom: 2px solid;
+  background: transparent;
+  font-weight: 700;
+}
+
+.mic-note p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.beam {
+  opacity: calc(0.86 + var(--voice, 0) * 0.14);
+}
+
+/* Between the rounds */
+.act-title,
+.verdict {
+  display: grid;
+  align-content: center;
+  gap: 0.5em;
+  padding: 90px 8cqw 60px;
+}
+
+.act-title {
+  justify-items: center;
+  text-align: center;
+}
+
+.verdict {
+  gap: 0.9em;
+}
+
+.act-title p,
+.verdict p {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.15rem, 2.5cqw, 2.2rem);
+  line-height: 1.2;
+}
+
+.act-title h2 {
+  display: grid;
+  font-size: clamp(3.4rem, 14cqw, 11.5rem);
+  line-height: 0.94;
+}
+
+.verdict {
+  align-content: start;
+  padding-top: calc(var(--rise) * 0.5 + 92px);
+}
+
+.verdict h1 {
+  max-width: 14ch;
+  font-size: min(clamp(2.7rem, 8.6cqw, 8rem), calc(var(--stage-h) * 0.135));
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* In a low window the question and the buttons should still be visible together. */
+@media (min-width: 760px) and (max-height: 759px) {
+  .scene {
+    gap: 10px;
+    padding-block: calc(var(--rise) * 0.36 + 50px) 22px;
+  }
+
+  .ask-words {
+    font-size: clamp(1.6rem, min(5cqw, 7svh), 4.1rem);
+  }
+
+  .ask-words[data-long] {
+    max-width: 46ch;
+    font-size: clamp(1.4rem, min(3.7cqw, 5.2svh), 3rem);
+  }
+
+  .gone {
+    top: calc(var(--rise) * 0.36 + 102px);
+  }
+
+  .sheet {
+    padding-block: 14px 16px;
+  }
+
+  .sheet textarea {
+    min-height: 5em;
+  }
+}
+
+@media (max-width: 759px) {
+  .scene {
+    padding: calc(var(--rise) * 0.36 + 62px) 26px 26px;
+  }
+
+  .gone {
+    left: 26px;
+    right: 26px;
+    top: 120px;
+  }
+
+  .sheet {
+    margin-inline: -4px;
+    padding: 12px 14px 14px;
+  }
+
+  .sheet textarea {
+    min-height: 5.4em;
+  }
+
+  .sheet-bar .act {
+    flex: 1 1 auto;
+  }
+
+  .scene-tools {
+    gap: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask,
+  .sheet {
+    animation: none;
+  }
+
+  .gone {
+    display: none;
+  }
+}

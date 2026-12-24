@@ -1,0 +1,132 @@
+html {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-text), "Trebuchet MS", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+@media (min-width: 760px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+summary,
+label:has(> input) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--strong);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #ffe2a8;
+  color: #2a0412;
+}
+
+/* The one loud button of a screen. */
+.act {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6em 1.35em;
+  background: var(--act);
+  color: var(--act-ink);
+  font-weight: 700;
+  font-size: 1.06rem;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.act:hover {
+  background: color-mix(in srgb, var(--act) 86%, var(--act-ink));
+}
+
+.act:disabled {
+  background: color-mix(in srgb, var(--act) 60%, var(--act-ink));
+}
+
+/* Everything else you can press. */
+.plain {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.2em 0;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.26em;
+}
+
+.plain:hover {
+  text-decoration-thickness: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+  padding: 0.8em 1.2em;
+  background: #ffe2a8;
+  color: #2a0412;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}

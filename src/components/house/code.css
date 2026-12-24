@@ -1,0 +1,232 @@
+/* The coding round: the task on the stage, the prompt book on the desk. */
+.code-scene {
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 14px 34px;
+  padding-inline: calc(9cqw + 16px);
+}
+
+.code-scene .scene-top {
+  grid-column: 1 / -1;
+}
+
+code,
+pre,
+.editor,
+.results dd {
+  font-family: var(--font-code), "Courier New", monospace;
+}
+
+.task {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  animation: fly-in 0.95s 0.12s var(--swing) backwards;
+}
+
+.task h2 {
+  font-size: clamp(1.9rem, 3.9cqw, 3.2rem);
+}
+
+.task .rules,
+.task .hints {
+  display: grid;
+  gap: 4px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.task .hints {
+  list-style: decimal;
+  font-weight: 600;
+}
+
+.example {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.example code {
+  font-weight: 700;
+}
+
+.task pre,
+.notes pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  background: #fbefe6;
+  color: #2a0412;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+summary {
+  min-height: 44px;
+  padding-block: 9px;
+  font-weight: 700;
+}
+
+.desk {
+  --act: #5e0b27;
+  --act-ink: #fbefe6;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  animation: come-up 0.7s 0.2s var(--land) backwards;
+}
+
+.desk :focus-visible {
+  outline-color: #5e0b27;
+}
+
+.desk-top {
+  display: flex;
+  border-bottom: 2px solid var(--sheet-line);
+}
+
+.desk-top button {
+  min-height: 48px;
+  padding-inline: 20px;
+  font-weight: 700;
+}
+
+.desk-top [aria-pressed="true"] {
+  background: #5e0b27;
+  color: #fbefe6;
+}
+
+.editor {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  overflow: clip;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.editor-numbers {
+  padding: 14px 10px 14px 0;
+  color: var(--sheet-quiet);
+  text-align: right;
+}
+
+.editor-numbers span {
+  display: block;
+}
+
+.editor-numbers [data-wrong] {
+  background: #5e0b27;
+  color: #fbefe6;
+}
+
+.editor textarea {
+  height: clamp(13rem, 34svh, 24rem);
+  padding: 14px 14px 14px 6px;
+  overflow: auto;
+  background: none;
+  line-height: inherit;
+  white-space: pre;
+  tab-size: 4;
+  resize: vertical;
+}
+
+.editor textarea:focus-visible {
+  outline: none;
+}
+
+.editor:has(textarea:focus-visible) {
+  outline: 3px solid #5e0b27;
+  outline-offset: -3px;
+}
+
+.editor-help {
+  grid-column: 1 / -1;
+  padding: 0 16px 8px;
+  color: var(--sheet-quiet);
+  font-family: var(--font-text), sans-serif;
+  font-size: 0.9rem;
+}
+
+.results {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px 4px;
+  border-top: 2px solid var(--sheet-line);
+}
+
+.results dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+}
+
+.results dt {
+  font-weight: 700;
+}
+
+.results dd {
+  max-height: 8.5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+/* One small bulb for each test. A test that failed is a broken ring, so colour is never the only sign. */
+.lamps {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lamps i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #5e0b27;
+  border-radius: 50%;
+}
+
+.lamps [data-on] {
+  background: #5e0b27;
+}
+
+.lamps [data-off] {
+  border-style: dotted;
+}
+
+.desk .sheet-bar {
+  margin: 0;
+  padding: 8px 18px 18px;
+}
+
+@media (max-width: 959px) {
+  .code-scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .code-scene {
+    padding-inline: 26px;
+  }
+
+  .desk {
+    margin-inline: -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task,
+  .desk {
+    animation: none;
+  }
+}
